@@ -3,27 +3,51 @@ name: Publier la Gazette
 on:
   push:
     branches: [main]
+  schedule:
+    # Une parution automatique le 1er et le 15 de chaque mois.
+    - cron: '17 7 1,15 * *'
   workflow_dispatch:
+    inputs:
+      parution:
+        description: Publier le prochain texte en attente
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 concurrency:
   group: github-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: read
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Choisir le prochain texte en attente
+        if: github.event_name == 'schedule' || inputs.parution
+        run: node scripts/parution.mjs
       - name: Construire les pages
         run: node scripts/build.mjs
       - name: Vérifier les articles et les liens
         run: node scripts/check.mjs
+      - name: Enregistrer la parution
+        if: github.event_name == 'schedule' || inputs.parution
+        run: |
+          git add content
+          if ! git diff --cached --quiet; then
+            git config user.name 'La Gazette de Valombre'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Parution automatique'
+            git push
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

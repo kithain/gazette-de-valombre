@@ -8,6 +8,7 @@ alt: "Le Relais de la Pierre avant le sinistre, sa cour et sa porte charretière
 caption: "Le Relais de la Pierre avant le sinistre. L’étendue des dégâts reste à établir."
 location: "Relais de la Pierre"
 order: 100
+une: true
 excerpt: "Bérane Dalle a été retrouvée morte dans son établissement. Les hommes chargés des travaux restent introuvables. Revenus à Valombre, les enquêteurs reconnaissent avoir incendié les lieux lors d’une opération qu’ils qualifient de purification. Une patrouille doit constater les dégâts."
 ---
 

@@ -1,0 +1,2 @@
+Les textes de ce dossier paraissent un par un, le 1er et le 15 du mois, dans l'ordre des noms de fichiers.
+N'y mettre que des textes qui restent vrais quoi que fassent les joueurs. Ce dossier est public sur GitHub.
